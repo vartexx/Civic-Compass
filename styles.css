@@ -320,6 +320,16 @@ body::before {
   line-height: 1.55;
 }
 
+.form-footnote {
+  margin: 0.2rem 0 0;
+  padding: 0.9rem 1rem;
+  border-radius: 18px;
+  background: rgba(23, 98, 78, 0.06);
+  border: 1px solid rgba(23, 98, 78, 0.08);
+  color: var(--muted);
+  line-height: 1.65;
+}
+
 form {
   margin-top: 1.15rem;
 }
@@ -573,6 +583,74 @@ small {
   line-height: 1.7;
 }
 
+.lookup-summary {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lookup-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.lookup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.lookup-column {
+  padding: 0.95rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(34, 56, 70, 0.08);
+}
+
+.lookup-column h4 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.lookup-item {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.lookup-entry {
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(34, 56, 70, 0.08);
+}
+
+.lookup-entry:first-of-type {
+  padding-top: 0;
+  border-top: none;
+}
+
+.lookup-entry strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.lookup-entry p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.lookup-warning {
+  margin: 0.3rem 0 0;
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  background: rgba(212, 118, 49, 0.1);
+  border: 1px solid rgba(212, 118, 49, 0.18);
+  color: var(--text);
+  line-height: 1.65;
+}
+
 ul,
 ol {
   margin: 0;
@@ -643,6 +721,7 @@ ol {
   .hero-stats,
   .planner-intro,
   .two-up,
+  .lookup-grid,
   .check-grid,
   .action-card {
     grid-template-columns: 1fr;

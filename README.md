@@ -2,6 +2,8 @@
 
 Civic Compass is a lightweight election process education assistant. It helps a voter understand what to do next by turning confusion around registration, documents, polling-day readiness, and accessibility support into a clear plan with Google-powered actions.
 
+This version also includes a Cloud Run backend route for the Google Civic Information API, so the deployed app can fetch live official election metadata for supported lookups instead of relying only on outbound links.
+
 ## Challenge Alignment
 
 Selected challenge:
@@ -31,7 +33,8 @@ The assistant uses a two-layer design:
    - the rationale behind the decision
    - a step-by-step checklist
    - Google-powered actions that move the voter forward
-4. If the user provides a Gemini API key, the app adds a personalized civic coaching layer on top of the rule-based plan.
+4. If the Cloud Run deployment is configured with `GOOGLE_CIVIC_API_KEY`, the app can call the Google Civic Information API through backend routes to fetch official election data for supported addresses.
+5. If the user provides a Gemini API key, the app adds a personalized civic coaching layer on top of the rule-based plan.
 
 This approach keeps the core logic explainable and testable while still showing dynamic AI behavior.
 
@@ -49,7 +52,21 @@ That makes it a practical education assistant instead of a static FAQ page.
 
 ## Google Services Used
 
-### 1. Gemini API
+### 1. Google Civic Information API
+
+Used through backend Cloud Run routes:
+- `/api/civic/elections`
+- `/api/civic/voterinfo`
+
+Why it matters:
+This is a real Google civic data integration, not just a link-out. It lets the app fetch live official election context such as election metadata, polling-related information, and election administration contacts for supported lookups.
+
+Implementation:
+- server-side proxy in `server.py`
+- reads `GOOGLE_CIVIC_API_KEY` from Cloud Run environment variables
+- keeps the API key off the client
+
+### 2. Gemini API
 
 Used for optional personalized civic coaching.
 
@@ -61,7 +78,7 @@ Implementation:
 - API key is never stored
 - key is only used for the current browser request
 
-### 2. Google Search
+### 3. Google Search
 
 Used to open official election-process queries such as:
 - voter registration guidance
@@ -72,7 +89,7 @@ Used to open official election-process queries such as:
 Why it matters:
 Election education is only useful if it leads the user toward trusted information. Google Search is used to point users toward official process guidance.
 
-### 3. Google Maps
+### 4. Google Maps
 
 Used to search for:
 - polling-related help locations
@@ -82,14 +99,14 @@ Used to search for:
 Why it matters:
 Knowing the process is not enough. Voters often also need to know where to go.
 
-### 4. Google Calendar
+### 5. Google Calendar
 
 Used to create reminders for the next verified election step.
 
 Why it matters:
 Many election tasks fail because people wait too long. A reminder turns information into follow-through.
 
-### 5. Gmail
+### 6. Gmail
 
 Used to draft a help message to a family member, volunteer, or trusted support person.
 
@@ -161,13 +178,14 @@ npm test
 
 ### Google Services
 
+- Google Civic Information API for live official election data on Cloud Run
 - Google Search for official-source discovery
 - Google Maps for location-based election help
 - Google Calendar for reminders
 - Gmail for support sharing
 - Gemini for optional personalized guidance
 
-This is not “Google services for show”; they are connected directly to the voter education workflow.
+This is not “Google services for show”; they are connected directly to the voter education workflow, and one of them is now a live backend Google API integration.
 
 ## Assumptions Made
 
@@ -215,6 +233,7 @@ gcloud config set project YOUR_PROJECT_ID
 gcloud run deploy civic-compass \
   --source . \
   --region asia-south1 \
+  --set-env-vars GOOGLE_CIVIC_API_KEY=YOUR_GOOGLE_CIVIC_API_KEY \
   --allow-unauthenticated
 ```
 
@@ -227,6 +246,8 @@ That is the value you should paste into the submission field labeled `Deployed L
 Official references used:
 - [Deploying to Cloud Run](https://cloud.google.com/run/docs/deploying)
 - [Cloud Run deploy quickstart](https://cloud.google.com/run/docs/quickstarts/deploy-container)
+- [Google Civic Information API](https://developers.google.com/civic-information)
+- [voterInfoQuery reference](https://developers.google.com/civic-information/docs/v2/elections/voterInfoQuery)
 
 ## What To Paste In The Submission Form
 

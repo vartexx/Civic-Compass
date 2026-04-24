@@ -24,10 +24,11 @@
             <p class="hero-copy">
               A practical civic guide that helps people understand registration,
               documents, polling-day readiness, and accessibility support using
-              explainable logic and Google-powered next steps.
+              explainable logic, Google-backed data, and action-oriented next steps.
             </p>
             <div class="hero-pills" aria-label="Highlights">
               <span>Official-source first</span>
+              <span>Live Civic API lookup</span>
               <span>Optional Gemini personalization</span>
               <span>Search + Maps + Calendar + Gmail</span>
             </div>
@@ -46,8 +47,8 @@
                 <span>The assistant simplifies the path when the voter feels unsure or overwhelmed.</span>
               </div>
               <div class="signal-card">
-                <strong>Google actions</strong>
-                <span>Search, Maps, Calendar, and Gmail convert civic information into action.</span>
+                <strong>Google services</strong>
+                <span>Civic Information API, Search, Maps, Calendar, Gmail, and Gemini work together here.</span>
               </div>
             </div>
           </aside>
@@ -63,7 +64,7 @@
             <span class="stat-label">Trusted starting point</span>
           </article>
           <article class="stat-card">
-            <span class="stat-value">4</span>
+            <span class="stat-value">5</span>
             <span class="stat-label">Google touchpoints</span>
           </article>
         </div>
@@ -87,6 +88,11 @@
               <strong>Get a verified next step</strong>
               <span>Focused explanation, rationale, and one-click Google actions.</span>
             </article>
+            <article>
+              <p class="mini-kicker">Google data</p>
+              <strong>Live official lookup</strong>
+              <span>When configured on Cloud Run, the app can fetch official election data through Google APIs.</span>
+            </article>
           </div>
 
           <form id="planner-form" novalidate>
@@ -106,6 +112,17 @@
                 />
               </label>
             </div>
+
+            <label>
+              <span>Full address for live official lookup (optional)</span>
+              <input
+                name="address"
+                type="text"
+                maxlength="160"
+                placeholder="Street, city, state/region, postal code"
+              />
+              <small>Used for Google Civic Information API lookups when the deployment is configured for supported elections.</small>
+            </label>
 
             <label>
               <span>Main election question or task</span>
@@ -218,6 +235,10 @@
               </label>
             </div>
 
+            <p class="form-footnote">
+              Cloud Run upgrade: if <code>GOOGLE_CIVIC_API_KEY</code> is configured on the deployment, Civic Compass can fetch live election metadata and voter information for supported elections.
+            </p>
+
             <div class="button-row">
               <button type="submit" class="primary-btn">Generate guidance</button>
               <button type="button" class="ghost-btn" id="demo-button">Load demo</button>
@@ -230,7 +251,7 @@
             <h2 id="result-title">Voter guidance output</h2>
             <p>
               The first layer is deterministic and testable. If you provide a Gemini key,
-              the app adds a personalized civic coaching note on top.
+              the app adds a personalized civic coaching note on top. When Cloud Run is configured, the app can also fetch live official election data.
             </p>
           </div>
 

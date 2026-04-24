@@ -17,6 +17,7 @@ test("sanitizeText trims and collapses whitespace", () => {
 test("normalizeProfile clamps values and preserves election needs", () => {
   const profile = normalizeProfile({
     name: "  Harsh ",
+    address: "  123 Main St, Springfield  ",
     goal: " Verify my voter ID ",
     hoursAvailable: "25",
     confidence: "0",
@@ -25,6 +26,7 @@ test("normalizeProfile clamps values and preserves election needs", () => {
   });
 
   assert.equal(profile.name, "Harsh");
+  assert.equal(profile.address, "123 Main St, Springfield");
   assert.equal(profile.goal, "Verify my voter ID");
   assert.equal(profile.hoursAvailable, 12);
   assert.equal(profile.confidence, 1);

@@ -278,6 +278,7 @@ export function normalizeProfile(raw = {}) {
   return {
     name: sanitizeText(raw.name, "Citizen"),
     location: sanitizeText(raw.location, ""),
+    address: sanitizeText(raw.address, ""),
     goal: sanitizeText(raw.goal),
     persona: ["first_time", "worker", "senior"].includes(raw.persona)
       ? raw.persona
