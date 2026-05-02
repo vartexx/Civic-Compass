@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 server-out.log
 server-err.log
+Election-Process-Website/
+node_modules
+.firebase/
+public/
+.agents/
+.claude/
+skills-lock.json

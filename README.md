@@ -1,6 +1,6 @@
 # Civic Compass
 
-Civic Compass is a lightweight election process education assistant. It helps a voter understand what to do next by turning confusion around registration, documents, polling-day readiness, and accessibility support into a clear plan with Google-powered actions.
+Civic Compass is an advanced election process education assistant. It helps a voter understand what to do next by turning confusion around registration, documents, polling-day readiness, accessibility support, and misinformation into a clear plan with Google-powered actions.
 
 This version also includes a Cloud Run backend route for the Google Civic Information API, so the deployed app can fetch live official election metadata for supported lookups instead of relying only on outbound links.
 
@@ -35,6 +35,7 @@ The assistant uses a two-layer design:
    - Google-powered actions that move the voter forward
 4. If the Cloud Run deployment is configured with `GOOGLE_CIVIC_API_KEY`, the app can call the Google Civic Information API through backend routes to fetch official election data for supported addresses.
 5. If the user provides a Gemini API key, the app adds a personalized civic coaching layer on top of the rule-based plan.
+6. The routed portal also includes dedicated pages for an election learning lab, voter-readiness quiz, myths-versus-facts, booth finder, EVM demo, state table, Parliament explainer, President explainer, updates, official links, and a Firebase-backed profile page.
 
 This approach keeps the core logic explainable and testable while still showing dynamic AI behavior.
 
@@ -49,6 +50,27 @@ The assistant does not give the same answer to everyone. It changes guidance bas
 - whether the user wants step-by-step help or a faster summary
 
 That makes it a practical education assistant instead of a static FAQ page.
+
+## Advanced Features Added
+
+Compared with a basic election helper, this version behaves more like a civic learning platform:
+
+- `Election Learning Lab` with structured topic cards for registration, polling-day readiness, misinformation defense, and accessibility support
+- `Voter Readiness Quiz` that scores practical preparedness and recommends next steps
+- `Myths vs Facts` section that addresses common voter misinformation
+- `Voting Journey Walkthrough` that reduces process anxiety with a guided sequence
+- `Live Google civic data` panel powered by backend API routes on Cloud Run
+- `Portal-style top navigation` for faster movement across major election-education tools
+- `Hash-based routing` so major features live on separate pages instead of a single long landing page
+- `Citizen Corner` with official resource links for election workflows
+- `EVM Demo` for hands-on voter education around button-based voting flow
+- `Multilingual access` via Google Translate widget integration
+- `Firebase Authentication` with Google sign-in and email/password flows
+- `Firestore-backed saved plans` so signed-in users can store guidance outputs
+- `Firebase Hosting deploy files` for static SPA deployment
+- `PWA-ready setup` with manifest and service worker for a more app-like experience
+
+These additions improve product depth while keeping the codebase maintainable and lightweight.
 
 ## Google Services Used
 
@@ -78,7 +100,24 @@ Implementation:
 - API key is never stored
 - key is only used for the current browser request
 
-### 3. Google Search
+### 3. Firebase Authentication and Firestore
+
+Used for:
+- Google sign-in
+- email/password sign-in
+- account creation
+- saved voter-guidance plans on the profile page
+
+Why it matters:
+This adds a true user layer to the app. Firebase turns the project from a one-session demo into a reusable civic portal where a voter can sign in and preserve important guidance outputs.
+
+Implementation:
+- public Firebase client config is stored in `firebase.init.js`
+- auth logic lives in `src/firebase.js` and `src/auth.js`
+- saved plans are written to Firestore under `users/{uid}/plans`
+- `firestore.rules` locks saved plans to the authenticated user
+
+### 4. Google Search
 
 Used to open official election-process queries such as:
 - voter registration guidance
@@ -89,7 +128,7 @@ Used to open official election-process queries such as:
 Why it matters:
 Election education is only useful if it leads the user toward trusted information. Google Search is used to point users toward official process guidance.
 
-### 4. Google Maps
+### 5. Google Maps
 
 Used to search for:
 - polling-related help locations
@@ -99,14 +138,14 @@ Used to search for:
 Why it matters:
 Knowing the process is not enough. Voters often also need to know where to go.
 
-### 5. Google Calendar
+### 6. Google Calendar
 
 Used to create reminders for the next verified election step.
 
 Why it matters:
 Many election tasks fail because people wait too long. A reminder turns information into follow-through.
 
-### 6. Gmail
+### 7. Gmail
 
 Used to draft a help message to a family member, volunteer, or trusted support person.
 
@@ -136,14 +175,17 @@ The output is designed to be:
 - Small modular codebase
 - Pure functions for decision logic
 - Clear separation between logic, UI, and Google integrations
+- Route rendering isolated from data and business logic
 - Easy to review and maintain
 
 ### Security
 
 - No secrets committed to the repo
+- Firebase uses public client config only; no admin credentials are stored in the repo
 - Gemini API key is optional and never stored
 - User-generated text is escaped before rendering
 - External links use `noreferrer noopener`
+- Firestore rules restrict saved plans to the authenticated user
 
 ### Efficiency
 
@@ -158,6 +200,7 @@ The output is designed to be:
   - sanitization
   - profile normalization
   - election-mode selection
+  - readiness quiz scoring
   - Google URL generation
 
 Run tests with:
@@ -172,6 +215,7 @@ npm test
 - keyboard-friendly controls
 - skip link
 - visible focus states
+- accordions and quiz controls built with accessible native patterns
 - responsive layout
 - reduced-motion support
 - live region updates for generated guidance
@@ -179,6 +223,8 @@ npm test
 ### Google Services
 
 - Google Civic Information API for live official election data on Cloud Run
+- Firebase Authentication for sign-in and identity
+- Firestore for saved guidance plans
 - Google Search for official-source discovery
 - Google Maps for location-based election help
 - Google Calendar for reminders
@@ -198,15 +244,26 @@ This is not “Google services for show”; they are connected directly to the v
 
 ```text
 .
+|-- firebase.init.js
+|-- firebase.json
+|-- firestore.rules
 |-- index.html
 |-- styles.css
 |-- src/
 |   |-- assistant.js
+|   |-- auth.js
+|   |-- data.js
+|   |-- experience.js
+|   |-- firebase.js
 |   |-- gemini.js
 |   |-- google.js
-|   `-- main.js
+|   |-- main.js
+|   |-- pages.js
+|   `-- router.js
 |-- tests/
-|   `-- assistant.test.js
+|   |-- assistant.test.js
+|   |-- experience.test.js
+|   `-- firebase.test.js
 `-- package.json
 ```
 
@@ -220,6 +277,41 @@ npm start
 Then open:
 
 `http://localhost:4173`
+
+## Configure Firebase
+
+1. Create a Firebase project.
+2. Enable `Authentication`.
+3. Turn on both:
+   - `Google`
+   - `Email/Password`
+4. Create a `Firestore Database`.
+5. Copy the web app's public Firebase config from project settings.
+6. Paste it into `firebase.init.js`.
+
+Important:
+- `firebase.init.js` contains public client config, not private server credentials
+- do not place Firebase admin keys or service-account JSON in this repo
+
+## Deploy To Firebase Hosting
+
+This project now includes Firebase Hosting and Firestore rules configuration.
+
+Suggested flow:
+
+```bash
+npm test
+firebase login
+firebase use --add
+firebase deploy
+```
+
+Optional scripts:
+
+```bash
+npm run deploy:firebase
+npm run firebase:emulators
+```
 
 ## Deploy To Cloud Run
 
@@ -248,6 +340,9 @@ Official references used:
 - [Cloud Run deploy quickstart](https://cloud.google.com/run/docs/quickstarts/deploy-container)
 - [Google Civic Information API](https://developers.google.com/civic-information)
 - [voterInfoQuery reference](https://developers.google.com/civic-information/docs/v2/elections/voterInfoQuery)
+- [Firebase Authentication](https://firebase.google.com/docs/auth)
+- [Firebase Hosting](https://firebase.google.com/docs/hosting)
+- [Cloud Firestore Security Rules](https://firebase.google.com/docs/firestore/security/get-started)
 
 ## What To Paste In The Submission Form
 

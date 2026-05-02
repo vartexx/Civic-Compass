@@ -5,6 +5,11 @@
   "type": "module",
   "scripts": {
     "start": "python server.py",
-    "test": "node --test"
+    "test": "node --test tests/*.test.js",
+    "deploy:firebase": "firebase deploy",
+    "firebase:emulators": "firebase emulators:start"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.16.0"
   }
 }

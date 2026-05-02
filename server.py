@@ -115,7 +115,9 @@ class AppHandler(SimpleHTTPRequestHandler):
 def main():
     port = int(os.environ.get("PORT", "4173"))
     server = ThreadingHTTPServer(("0.0.0.0", port), AppHandler)
-    print(f"Serving Civic Compass on http://0.0.0.0:{port}")
+    print(f"Serving Civic Compass on:")
+    print(f"  http://localhost:{port}")
+    print(f"  http://127.0.0.1:{port}")
     server.serve_forever()
 
 

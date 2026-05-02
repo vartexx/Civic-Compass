@@ -5,285 +5,127 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Civic Compass is a lightweight AI assistant that explains election process steps and turns voter questions into concrete next actions using Google services."
+      content="Civic Compass is a routed election education portal with an AI assistant, map tools, quizzes, multilingual support, and official-resource guidance."
     />
+    <meta name="theme-color" content="#0f2530" />
     <title>Civic Compass</title>
+    <link rel="manifest" href="./manifest.json" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#planner">Skip to planner</a>
+    <a class="skip-link" href="#app">Skip to main content</a>
     <div class="ambient ambient-one" aria-hidden="true"></div>
     <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="tricolor-bar" aria-hidden="true"></div>
+
+    <nav class="top-nav" aria-label="Primary navigation">
+      <div class="top-nav-inner">
+        <a href="#/" class="nav-brand">
+          <span class="nav-brand-icon">🗳️</span>
+          <span class="nav-brand-text">Civic Compass</span>
+        </a>
+
+        <div class="nav-links">
+          <a class="nav-link" href="#/">Home</a>
+          <a class="nav-link" href="#/ai-assistant">AI Assistant</a>
+          <a class="nav-link" href="#/eci-map">ECI Map</a>
+          <a class="nav-link" href="#/quiz">Quiz</a>
+          <a class="nav-link" href="#/translate">Translate</a>
+
+          <details class="nav-dropdown">
+            <summary class="nav-dropdown-trigger">Learn</summary>
+            <div class="nav-dropdown-menu">
+              <a class="nav-dropdown-item" href="#/how-to-vote">How To Vote</a>
+              <a class="nav-dropdown-item" href="#/registration">Registration</a>
+              <a class="nav-dropdown-item" href="#/first-time-voter">First-Time Voter</a>
+              <a class="nav-dropdown-item" href="#/myths">Myths vs Facts</a>
+              <a class="nav-dropdown-item" href="#/states">States & UTs</a>
+              <a class="nav-dropdown-item" href="#/parliament">Parliament</a>
+              <a class="nav-dropdown-item" href="#/president">President</a>
+              <a class="nav-dropdown-item" href="#/updates">Updates</a>
+            </div>
+          </details>
+
+          <details class="nav-dropdown">
+            <summary class="nav-dropdown-trigger">Citizen Corner</summary>
+            <div class="nav-dropdown-menu">
+              <a class="nav-dropdown-item" href="#/official-links">Official Links</a>
+              <a class="nav-dropdown-item" href="#/booth-finder">Booth Finder</a>
+              <a class="nav-dropdown-item" href="#/evm-demo">EVM Demo</a>
+            </div>
+          </details>
+        </div>
+
+        <div class="nav-actions">
+          <div id="auth-slot" class="auth-slot" aria-live="polite"></div>
+          <button type="button" class="nav-utility-btn" id="translate-site-btn" aria-label="Translate website">🌐</button>
+          <button type="button" class="nav-utility-btn" id="theme-toggle-btn" aria-label="Toggle theme">☀️</button>
+        </div>
+      </div>
+    </nav>
 
     <div class="page-shell">
-      <header class="hero">
-        <div class="hero-grid">
-          <div class="hero-copy-wrap">
-            <p class="eyebrow">Election Process Education Assistant</p>
-            <h1>Civic Compass</h1>
-            <p class="hero-copy">
-              A practical civic guide that helps people understand registration,
-              documents, polling-day readiness, and accessibility support using
-              explainable logic, Google-backed data, and action-oriented next steps.
-            </p>
-            <div class="hero-pills" aria-label="Highlights">
-              <span>Official-source first</span>
-              <span>Live Civic API lookup</span>
-              <span>Optional Gemini personalization</span>
-              <span>Search + Maps + Calendar + Gmail</span>
-            </div>
-          </div>
-
-          <aside class="hero-card" aria-label="Decision model preview">
-            <p class="card-kicker">Decision cockpit</p>
-            <h2>What the assistant actually weighs</h2>
-            <div class="signal-stack">
-              <div class="signal-card">
-                <strong>Voting stage</strong>
-                <span>Registration, document checks, polling-day prep, or accessibility support.</span>
-              </div>
-              <div class="signal-card">
-                <strong>Confidence + confusion</strong>
-                <span>The assistant simplifies the path when the voter feels unsure or overwhelmed.</span>
-              </div>
-              <div class="signal-card">
-                <strong>Google services</strong>
-                <span>Civic Information API, Search, Maps, Calendar, Gmail, and Gemini work together here.</span>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <div class="hero-stats" aria-label="Product highlights">
-          <article class="stat-card">
-            <span class="stat-value">4</span>
-            <span class="stat-label">Decision modes</span>
-          </article>
-          <article class="stat-card">
-            <span class="stat-value">1</span>
-            <span class="stat-label">Trusted starting point</span>
-          </article>
-          <article class="stat-card">
-            <span class="stat-value">5</span>
-            <span class="stat-label">Google touchpoints</span>
-          </article>
-        </div>
-      </header>
-
-      <main class="layout">
-        <section class="panel form-panel" id="planner" aria-labelledby="planner-title">
-          <div class="panel-head">
-            <h2 id="planner-title">Build your voter guidance plan</h2>
-            <p>Share the voter context. The assistant picks the clearest education path and the right Google actions.</p>
-          </div>
-
-          <div class="planner-intro">
-            <article>
-              <p class="mini-kicker">Input</p>
-              <strong>Describe the civic need</strong>
-              <span>Question, location, urgency, confidence, and support needs.</span>
-            </article>
-            <article>
-              <p class="mini-kicker">Output</p>
-              <strong>Get a verified next step</strong>
-              <span>Focused explanation, rationale, and one-click Google actions.</span>
-            </article>
-            <article>
-              <p class="mini-kicker">Google data</p>
-              <strong>Live official lookup</strong>
-              <span>When configured on Cloud Run, the app can fetch official election data through Google APIs.</span>
-            </article>
-          </div>
-
-          <form id="planner-form" novalidate>
-            <div class="grid two-up">
-              <label>
-                <span>Name</span>
-                <input name="name" type="text" maxlength="40" placeholder="Harsh" />
-              </label>
-
-              <label>
-                <span>City, district, or constituency</span>
-                <input
-                  name="location"
-                  type="text"
-                  maxlength="80"
-                  placeholder="New Delhi, Chandni Chowk"
-                />
-              </label>
-            </div>
-
-            <label>
-              <span>Full address for live official lookup (optional)</span>
-              <input
-                name="address"
-                type="text"
-                maxlength="160"
-                placeholder="Street, city, state/region, postal code"
-              />
-              <small>Used for Google Civic Information API lookups when the deployment is configured for supported elections.</small>
-            </label>
-
-            <label>
-              <span>Main election question or task</span>
-              <textarea
-                name="goal"
-                rows="3"
-                maxlength="280"
-                placeholder="I want to understand how to verify my voter details and be ready before polling day."
-                required
-              ></textarea>
-            </label>
-
-            <div class="grid three-up">
-              <label>
-                <span>Voter persona</span>
-                <select name="persona">
-                  <option value="first_time" selected>First-time voter</option>
-                  <option value="worker">Busy working voter</option>
-                  <option value="senior">Senior citizen or caregiver</option>
-                </select>
-              </label>
-
-              <label>
-                <span>Important date</span>
-                <input name="deadline" type="datetime-local" />
-              </label>
-
-              <label>
-                <span>Time available today (hours)</span>
-                <input name="hoursAvailable" type="number" min="0.5" max="18" step="0.5" value="3" />
-              </label>
-            </div>
-
-            <div class="grid three-up">
-              <label>
-                <span class="range-label-row">
-                  <span>Confidence</span>
-                  <output for="confidence-range" id="confidence-value">3</output>
-                </span>
-                <input
-                  id="confidence-range"
-                  name="confidence"
-                  type="range"
-                  min="1"
-                  max="5"
-                  value="3"
-                  aria-describedby="confidence-help"
-                />
-                <small id="confidence-help">1 = very unsure, 5 = fully clear</small>
-              </label>
-
-              <label>
-                <span class="range-label-row">
-                  <span>Confusion</span>
-                  <output for="confusion-range" id="confusion-value">3</output>
-                </span>
-                <input
-                  id="confusion-range"
-                  name="confusion"
-                  type="range"
-                  min="1"
-                  max="5"
-                  value="3"
-                  aria-describedby="confusion-help"
-                />
-                <small id="confusion-help">1 = clear, 5 = overwhelmed by the process</small>
-              </label>
-
-              <label>
-                <span>Support style</span>
-                <select name="supportLevel">
-                  <option value="balanced" selected>Balanced guidance</option>
-                  <option value="guided">Need step-by-step support</option>
-                  <option value="quick">Just give the fastest route</option>
-                </select>
-              </label>
-            </div>
-
-            <fieldset class="needs">
-              <legend>What would help most?</legend>
-              <div class="check-grid">
-                <label><input type="checkbox" name="needs" value="registration" /> Registration help</label>
-                <label><input type="checkbox" name="needs" value="documents" /> Required documents</label>
-                <label><input type="checkbox" name="needs" value="polling" /> Polling location</label>
-                <label><input type="checkbox" name="needs" value="transport" /> Travel or transport</label>
-                <label><input type="checkbox" name="needs" value="accessibility" /> Accessibility support</label>
-                <label><input type="checkbox" name="needs" value="share" /> Share with family or volunteer</label>
-              </div>
-            </fieldset>
-
-            <div class="grid two-up">
-              <label>
-                <span>Helper email (optional)</span>
-                <input
-                  name="helperEmail"
-                  type="email"
-                  maxlength="120"
-                  placeholder="family.member@example.com"
-                />
-              </label>
-
-              <label class="api-toggle">
-                <span>Gemini API key (optional)</span>
-                <input
-                  name="apiKey"
-                  type="password"
-                  autocomplete="off"
-                  placeholder="Only used in this browser session"
-                />
-              </label>
-            </div>
-
-            <p class="form-footnote">
-              Cloud Run upgrade: if <code>GOOGLE_CIVIC_API_KEY</code> is configured on the deployment, Civic Compass can fetch live election metadata and voter information for supported elections.
-            </p>
-
-            <div class="button-row">
-              <button type="submit" class="primary-btn">Generate guidance</button>
-              <button type="button" class="ghost-btn" id="demo-button">Load demo</button>
-            </div>
-          </form>
-        </section>
-
-        <section class="panel result-panel" aria-labelledby="result-title">
-          <div class="panel-head">
-            <h2 id="result-title">Voter guidance output</h2>
-            <p>
-              The first layer is deterministic and testable. If you provide a Gemini key,
-              the app adds a personalized civic coaching note on top. When Cloud Run is configured, the app can also fetch live official election data.
-            </p>
-          </div>
-
-          <div id="status" class="status" aria-live="polite">
-            Waiting for your context.
-          </div>
-
-          <section id="result" class="result" aria-live="polite" aria-atomic="false">
-            <article class="empty-card">
-              <p class="mini-kicker">Ready when you are</p>
-              <h3>No voter guidance generated yet</h3>
-              <p class="empty-state">
-                Use the form to describe the voter situation, then the assistant will choose a mode,
-                explain why, and surface the most useful Google actions.
-              </p>
-            </article>
-          </section>
-        </section>
-      </main>
+      <main class="app-view" id="app" tabindex="-1"></main>
     </div>
 
-    <template id="action-template">
-      <article class="action-card">
-        <div>
-          <p class="action-service"></p>
-          <h3 class="action-title"></h3>
-          <p class="action-reason"></p>
+    <div id="auth-backdrop" class="auth-backdrop" hidden></div>
+    <section id="auth-modal" class="auth-modal" hidden aria-labelledby="auth-title" aria-modal="true" role="dialog">
+      <button type="button" class="auth-close-btn" id="auth-close-btn" aria-label="Close auth dialog">✕</button>
+      <p class="eyebrow">Firebase Auth</p>
+      <h2 id="auth-title">Sign in or create an account</h2>
+      <p class="summary-copy">
+        This app supports Google sign-in and email/password auth through Firebase Authentication.
+      </p>
+      <button type="button" class="primary-btn auth-google-btn" id="auth-google-btn">Continue with Google</button>
+      <div class="auth-divider"><span>or use email</span></div>
+      <form id="auth-form" class="auth-form" novalidate>
+        <label>
+          <span>Name (for new accounts)</span>
+          <input type="text" name="name" maxlength="60" placeholder="Harsh Kumar" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" maxlength="120" placeholder="you@example.com" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" minlength="6" placeholder="At least 6 characters" required />
+        </label>
+        <label>
+          <span>Mode</span>
+          <select name="mode">
+            <option value="signin" selected>Sign in to existing account</option>
+            <option value="register">Create a new account</option>
+          </select>
+        </label>
+        <div class="button-row">
+          <button type="submit" class="primary-btn">Continue</button>
+          <button type="button" class="ghost-btn" id="auth-open-register">New here?</button>
         </div>
-        <a class="action-link" target="_blank" rel="noreferrer noopener">Open</a>
-      </article>
-    </template>
+      </form>
+      <p id="auth-message" class="lookup-warning" hidden></p>
+    </section>
 
+    <div id="google_translate_element" class="translate-widget" hidden></div>
+
+    <script>
+      function googleTranslateInit() {
+        if (!window.google?.translate?.TranslateElement) {
+          return;
+        }
+
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            includedLanguages: "en,hi,mr,ta,te,bn,gu,kn,ml,pa,ur,or",
+            autoDisplay: false
+          },
+          "google_translate_element"
+        );
+      }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateInit"></script>
+    <script src="./firebase.init.js"></script>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
